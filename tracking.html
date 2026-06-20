@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Asset Tracking</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+.container{
+    display:flex;
+    height:90vh;
+}
+
+.sidebar{
+    width:280px;
+    background:white;
+    padding:20px;
+    border-right:1px solid #ddd;
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+    color:#1e3a8a;
+}
+
+.asset{
+    background:#eef2ff;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
+}
+
+.btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#1e3a8a;
+    color:white;
+    padding:12px;
+    margin-top:20px;
+    border-radius:5px;
+}
+
+#map{
+    flex:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Live Asset Tracking System</h2>
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h3>Tracked Assets</h3>
+
+        <div class="asset">
+            <b>Tank-01</b><br>
+            Status: Active
+        </div>
+
+        <div class="asset">
+            <b>Patrol-02</b><br>
+            Status: Moving
+        </div>
+
+        <div class="asset">
+            <b>Vehicle-03</b><br>
+            Status: Idle
+        </div>
+
+        <a href="geofence.html" class="btn">
+            Next: Geofence
+        </a>
+
+    </div>
+
+    <div id="map"></div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([26.2389,73.0243],12);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+/* Asset Markers */
+
+L.marker([26.2389,73.0243])
+.addTo(map)
+.bindPopup("Tank-01");
+
+L.marker([26.2550,73.0400])
+.addTo(map)
+.bindPopup("Patrol-02");
+
+L.marker([26.2700,73.0200])
+.addTo(map)
+.bindPopup("Vehicle-03");
+
+</script>
+
+</body>
+</html>
+

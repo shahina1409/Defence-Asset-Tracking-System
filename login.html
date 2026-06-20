@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defence Asset Tracking System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+}
+
+.container{
+    width:900px;
+    height:500px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.left{
+    width:50%;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.left h1{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.left p{
+    text-align:center;
+    line-height:1.6;
+}
+
+.right{
+    width:50%;
+    padding:50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.right h2{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:25px;
+}
+
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.options a{
+    text-decoration:none;
+    color:#1e3a8a;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#1e3a8a;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#142b6f;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:gray;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>Defence GIS</h1>
+        <p>
+            Web-Based GIS System for Defence Asset Tracking
+            and Geofencing with real-time monitoring,
+            route tracking and security alerts.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <h2>Login</h2>
+
+        <form action="dashboard.html">
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text" placeholder="Enter Username" required>
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" placeholder="Enter Password" required>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button class="btn"
+                onclick="window.location.href='dashboard.html'">
+                Login
+            </button>
+
+        </form>
+
+        <div class="footer">
+            Secure Defence Asset Monitoring System
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Asset</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:500px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#142b6f;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Add New Asset</h2>
+
+<form action="tracking.html">
+
+<label>Asset ID</label>
+<input type="text" placeholder="Enter Asset ID" required>
+
+<label>Asset Name</label>
+<input type="text" placeholder="Enter Asset Name" required>
+
+<label>Asset Type</label>
+<select required>
+<option value="">Select Type</option>
+<option>Tank</option>
+<option>Military Vehicle</option>
+<option>Patrol Vehicle</option>
+</select>
+
+<label>Latitude</label>
+<input type="number" step="any" placeholder="Latitude">
+
+<label>Longitude</label>
+<input type="number" step="any" placeholder="Longitude">
+
+<label>Status</label>
+<select>
+<option>Active</option>
+<option>Moving</option>
+<option>Idle</option>
+</select>
+
+<button type="submit">Save Asset</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
+

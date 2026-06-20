@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defence GIS Dashboard</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    display:flex;
+    height:100vh;
+    background:#f4f6f9;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    background:#0f172a;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px;
+    margin:8px 0;
+    background:#1e293b;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.sidebar ul li:hover{
+    background:#334155;
+}
+
+/* Main Content */
+
+.main{
+    flex:1;
+    padding:20px;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#555;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* Map */
+
+#map{
+    height:500px;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Defence GIS</h2>
+
+    <ul>
+        <li>Dashboard</li>
+        <li>
+    <a href="assets.html">Assets</a>
+</li>
+        <li><a href="tracking.html">Live Tracking</a></li>
+        <li>
+    <a href="geofence.html">Geofencing</a>
+</li>
+        <li><a href="route-history.html">Route History</a></li>
+        <li><a href="alerts.html">Alerts</a></li>
+        <li><a href="logout.html">Logout</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Assets</h3>
+            <p>25</p>
+        </div>
+
+        <div class="card">
+            <h3>Active Assets</h3>
+            <p>20</p>
+        </div>
+
+        <div class="card">
+            <h3>Violations</h3>
+            <p>2</p>
+        </div>
+
+        <div class="card">
+            <h3>Alerts</h3>
+            <p>5</p>
+        </div>
+
+    </div>
+
+    <div id="map"></div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([26.2389,73.0243],12);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+/* Asset Markers */
+
+L.marker([26.2389,73.0243])
+.addTo(map)
+.bindPopup("Tank-01");
+
+L.marker([26.2500,73.0400])
+.addTo(map)
+.bindPopup("Patrol Vehicle-02");
+
+/* Geofence */
+
+L.polygon([
+[26.2300,73.0100],
+[26.2300,73.0600],
+[26.2700,73.0600],
+[26.2700,73.0100]
+],
+{
+color:'red'
+}).addTo(map)
+.bindPopup("Restricted Defence Zone");
+
+</script>
+
+</body>
+</html>
+

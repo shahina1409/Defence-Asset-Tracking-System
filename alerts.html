@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alerts & Notifications</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.container{
+    padding:20px;
+}
+
+.alert{
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.critical{
+    background:#ffdddd;
+    border-left:6px solid red;
+}
+
+.warning{
+    background:#fff3cd;
+    border-left:6px solid orange;
+}
+
+.info{
+    background:#d1ecf1;
+    border-left:6px solid blue;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 20px;
+    background:#1e3a8a;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Alerts & Notifications</h2>
+</div>
+
+<div class="container">
+
+    <div class="alert critical">
+        🚨 Tank-01 entered Restricted Defence Zone
+    </div>
+
+    <div class="alert warning">
+        ⚠ Patrol-02 exited Authorized Area
+    </div>
+
+    <div class="alert critical">
+        🚨 Border Fence Damage Detected
+    </div>
+
+    <div class="alert info">
+        ℹ Vehicle-03 location updated successfully
+    </div>
+
+    <a href="route-history.html" class="btn">
+        Next: Route History
+    </a>
+
+</div>
+
+</body>
+</html>
+

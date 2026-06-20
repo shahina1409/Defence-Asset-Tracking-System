@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geofence Management</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.container{
+    display:flex;
+    height:90vh;
+}
+
+.sidebar{
+    width:300px;
+    background:white;
+    padding:20px;
+    border-right:1px solid #ddd;
+}
+
+.zone{
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:5px;
+}
+
+.restricted{
+    background:#ffd6d6;
+}
+
+.safe{
+    background:#d6ffd6;
+}
+
+.btn{
+    display:block;
+    text-align:center;
+    background:#1e3a8a;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    margin-top:20px;
+    border-radius:5px;
+}
+
+#map{
+    flex:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Geofence Management</h2>
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h3>Zones</h3>
+
+        <div class="zone restricted">
+            🔴 Restricted Defence Zone
+        </div>
+
+        <div class="zone safe">
+            🟢 Safe Operation Zone
+        </div>
+
+        <a href="alerts.html" class="btn">
+            Next: Alerts
+        </a>
+
+    </div>
+
+    <div id="map"></div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([26.2389,73.0243],12);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+/* Restricted Zone */
+
+L.polygon([
+[26.2300,73.0100],
+[26.2300,73.0500],
+[26.2600,73.0500],
+[26.2600,73.0100]
+],
+{
+color:'red',
+fillColor:'red',
+fillOpacity:0.3
+}).addTo(map)
+.bindPopup("Restricted Defence Zone");
+
+/* Safe Zone */
+
+L.polygon([
+[26.2650,73.0150],
+[26.2650,73.0600],
+[26.2900,73.0600],
+[26.2900,73.0150]
+],
+{
+color:'green',
+fillColor:'green',
+fillOpacity:0.3
+}).addTo(map)
+.bindPopup("Safe Operation Zone");
+
+</script>
+
+</body>
+</html>
+
